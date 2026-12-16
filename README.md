@@ -641,6 +641,17 @@ try {
   $env:GOOS = $previousGOOS
   $env:GOARCH = $previousGOARCH
 }
+
+# Windows打包命令
+set CGO_ENABLED=0
+set GOOS=windows 
+go build -ldflags="-s -w" -o go-opcua-connector.exe ./cmd
+
+#linux 打包命令
+set CGO_ENABLED=0
+set GOOS=linux
+go build -ldflags="-s -w" -o go-opcua-connector ./cmd
+
 ```
 
 本地有完整 vendor 时，构建、测试和静态检查可添加 `-mod=vendor`。单测主要使用内存或模拟协议后端，不代替真实 OPC UA、MQTT/NATS 联调及长时间运行验证。
